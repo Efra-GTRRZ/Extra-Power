@@ -1,0 +1,6 @@
+.card li .seo-info{display:inline-grid;place-items:center;vertical-align:middle;margin:-5px 0 -5px 3px;width:27px;height:27px;border:0;border-radius:50%;background:transparent;color:var(--neon);cursor:help;padding:0;font:700 .75rem/1 "Work Sans",Arial,sans-serif}
+.seo-info span{border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;width:16px;height:16px}
+.seo-info:is(:hover,:focus-visible,[aria-expanded=true]) span{background:var(--neon);color:var(--navy)}
+.seo-info:focus-visible{outline:2px solid var(--neon);outline-offset:1px}
+.seo-note{position:absolute;z-index:3;left:34px;top:calc(100% - 4px);width:min(248px,calc(100% - 34px));padding:10px 12px;border:1px solid #dbcfed;border-radius:9px;background:white;color:var(--navy);box-shadow:0 8px 25px #040a26a0;font-size:.89rem;line-height:1.35;font-weight:500}
+.seo-note[hidden]{display:none}

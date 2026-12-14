@@ -1,18 +1,7 @@
-# EFRA EXTRA POWER
+# Efra Extra Power
 
-Proyecto web estático preparado para GitHub y Cloudflare Pages.
+Descomprime el ZIP y abre index.html para ver la presentación Iris. Los enlaces GO y SIEMPRE abren efra.html en la misma pestaña. En celular, SIEMPRE se ilumina cerca del final sin cambiar de página automáticamente. En Extra Power, la i del plan muestra una breve explicación al pasar el mouse o tocarla.
 
-## Estructura
-- `index.html`: página completa. El CSS está dentro de `<style>` y el icono de WhatsApp está en SVG inline.
-- `assets/images/efra-retrato.jpg`: fotografía que antes estaba incrustada en el HTML.
+Para actualizar GitHub, conserva index.html y efra.html juntos en la raíz y sube la carpeta assets completa. No hace falta instalar nada. Las tipografías de Google y los enlaces externos requieren Internet.
 
-## Recursos externos
-La página carga las fuentes Anton y Work Sans desde Google Fonts. Si no hay conexión, se mostrarán las fuentes de respaldo definidas en el CSS.
-
-## Publicación en Cloudflare Pages
-- Framework preset: None
-- Build command: dejar vacío
-- Build output directory: `/` o `.` (raíz del repositorio)
-- Root directory: dejar el valor predeterminado (raíz)
-
-`index.html` debe quedar directamente en la raíz del repositorio.
+El portafolio amplía las capturas en la misma página. La X roja o Esc cierran la vista. «Visitar» abre el sitio del proyecto en otra pestaña.

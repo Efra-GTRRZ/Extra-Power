@@ -91,6 +91,8 @@ footer{background:var(--navy);color:#c9d6ea;text-align:center;padding:26px 22px 
 <script src="assets/js/proyectos.js" defer></script>
 <link rel="stylesheet" href="assets/css/info-seo.css">
 <script src="assets/js/info-seo.js" defer></script>
+<link rel="stylesheet" href="assets/css/plus-powers.css">
+<script src="assets/js/plus-powers.js" defer></script>
 </head>
 <body>
 
@@ -154,38 +156,77 @@ footer{background:var(--navy);color:#c9d6ea;text-align:center;padding:26px 22px 
     </div>
     <section class="portafolio" aria-labelledby="proyectos">
       <h2 id="proyectos">Proyectos Desarrollados</h2>
-      <p class="intro">Selecciona un proyecto para ampliar la captura y visitar su web.</p>
-      <div class="proyectos-grid">
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Gold Body" data-name="Gold Body" data-url="https://gold-body.lll-7eg.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Gimnasio</span></span>
-        <img src="assets/images/proyectos/gold-body.webp" alt="" width="1419" height="834" loading="lazy" decoding="async">
-        <span class="window-caption">Gold Body <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Puerto Chorrillano" data-name="Puerto Chorrillano" data-url="https://puerto-chorrillano.lll-7eg.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Cevichería</span></span>
-        <img src="assets/images/proyectos/puerto-chorrillano.webp" alt="" width="1411" height="822" loading="lazy" decoding="async">
-        <span class="window-caption">Puerto Chorrillano <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de La Barba.com" data-name="La Barba.com" data-url="https://barba.lll-7eg.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Barbería</span></span>
-        <img src="assets/images/proyectos/la-barba.webp" alt="" width="1413" height="839" loading="lazy" decoding="async">
-        <span class="window-caption">La Barba.com <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Manos Ángeles" data-name="Manos Ángeles" data-url="https://angeles.lll-7eg.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Fisioterapia</span></span>
-        <img src="assets/images/proyectos/manos-angeles.webp" alt="" width="1413" height="829" loading="lazy" decoding="async">
-        <span class="window-caption">Manos Ángeles <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Brevetes La Curva" data-name="Brevetes La Curva" data-url="https://brevetewill.eg99eg00.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Licencias de conducir</span></span>
-        <img src="assets/images/proyectos/brevetes-la-curva.webp" alt="" width="1412" height="841" loading="lazy" decoding="async">
-        <span class="window-caption">Brevetes La Curva <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
-      <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de MEDIdental" data-name="MEDIdental" data-url="https://dental.eg99eg00.workers.dev/">
-        <span class="browserbar"><span class="browserdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browsername">Centro odontológico</span></span>
-        <img src="assets/images/proyectos/medidental.webp" alt="" width="1411" height="685" loading="lazy" decoding="async">
-        <span class="window-caption">MEDIdental <span class="zoom" aria-hidden="true">+</span></span>
-      </button>
+      <p class="intro">Arrastra para girar. Selecciona un proyecto para ampliar su captura.</p>
+      <div class="pinwheel" aria-label="Galería de proyectos">
+        <div class="pinwheel-stage">
+          <div class="proyectos-grid">
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Gold Body" data-name="Gold Body" data-category="Gimnasio" data-url="https://gold-body.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/gold-body.webp" alt="" width="1419" height="834" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Gold Body</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Puerto Chorrillano" data-name="Puerto Chorrillano" data-category="Cevichería" data-url="https://puerto-chorrillano.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/puerto-chorrillano.webp" alt="" width="1411" height="822" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Puerto Chorrillano</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de La Barba.com" data-name="La Barba.com" data-category="Barbería" data-url="https://barba.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/la-barba.webp" alt="" width="1413" height="839" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">La Barba.com</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Manos Ángeles" data-name="Manos Ángeles" data-category="Fisioterapia" data-url="https://angeles.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/manos-angeles.webp" alt="" width="1413" height="829" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Manos Ángeles</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Brevetes La Curva" data-name="Brevetes La Curva" data-category="Licencias de conducir" data-url="https://brevetewill.eg99eg00.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/brevetes-la-curva.webp" alt="" width="1412" height="841" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Brevetes La Curva</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de MEDIdental" data-name="MEDIdental" data-category="Centro odontológico" data-url="https://dental.eg99eg00.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/medidental.webp" alt="" width="1411" height="685" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">MEDIdental</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Villa Paraíso" data-name="Villa Paraíso" data-category="Hotel y experiencias" data-url="https://villaparaiso.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/villa-paraiso.webp" alt="" width="1414" height="802" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Villa Paraíso</span>
+              </span>
+            </button>
+            <button type="button" class="project-window" aria-haspopup="dialog" aria-label="Ampliar captura de Centrovet" data-name="Centrovet" data-category="Veterinaria" data-url="https://centrovet.lll-7eg.workers.dev/">
+              <span class="wheel-face">
+                <img src="assets/images/proyectos/centrovet.webp" alt="" width="1340" height="737" loading="lazy" decoding="async" draggable="false">
+                <span class="window-caption">Centrovet</span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="pinwheel-controls" hidden>
+          <div class="pinwheel-nav">
+            <button type="button" class="wheel-arrow wheel-prev" aria-label="Proyecto anterior">‹</button>
+            <button type="button" class="wheel-selected" aria-haspopup="dialog" aria-label="Ampliar proyecto seleccionado">
+              <span class="wheel-name"></span><span class="wheel-category"></span>
+            </button>
+            <button type="button" class="wheel-arrow wheel-next" aria-label="Proyecto siguiente">›</button>
+          </div>
+          <div class="wheel-dots" aria-label="Elegir proyecto"></div>
+        </div>
+      </div>
+      <div class="plus-powers-entry">
+        <button type="button" class="plus-powers-trigger" data-plus-powers data-whatsapp="51912570912" aria-haspopup="dialog">
+          <span class="pp-trigger-icon" aria-hidden="true">+</span>
+          <span>Plus Powers</span>
+          <span class="pp-trigger-arrow" aria-hidden="true">›</span>
+        </button>
       </div>
     </section>
   </div>

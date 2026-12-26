@@ -1,0 +1,15 @@
+/* Entrada a Plus Powers: final de la sección blanca de proyectos. */
+.plus-powers-entry{display:flex;justify-content:center;margin-top:clamp(28px,4vw,52px);padding:0 0 3px}
+.plus-powers-trigger{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:60px;padding:13px clamp(20px,4vw,35px);overflow:hidden;max-width:100%;border:1px solid #9a4bd5;border-radius:15px;background:linear-gradient(115deg,#3a1170,#682399 64%,#3a1170);color:#fff;box-shadow:0 7px 0 #26103f,0 13px 28px #4c1a782e;font:700 clamp(1.5rem,3.5vw,2.15rem)/1.12 "Work Sans",system-ui,sans-serif;letter-spacing:-.045em;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.plus-powers-trigger::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff32 48%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+.pp-trigger-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;border:1px solid #d8b2ff88;font:500 27px/1 system-ui;color:#c8ff2e;background:#ffffff10;flex:none}
+.pp-trigger-arrow{font:400 1.5em/.8 system-ui;transition:transform .2s;color:#e0c5fa}
+.plus-powers-trigger:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 0 #26103f,0 17px 38px #68239955}
+.plus-powers-trigger:is(:hover,:focus-visible) .pp-trigger-arrow{transform:translateX(4px)}
+.plus-powers-trigger:active{transform:translateY(4px);box-shadow:0 3px 0 #26103f}
+.plus-powers-trigger:focus-visible{outline:3px solid #3a1170;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){.plus-powers-trigger::before{animation:plus-powers-shine 5.5s ease-in-out infinite}.plus-powers-trigger:hover::before{animation-duration:1.5s}}
+@keyframes plus-powers-shine{0%,35%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.plus-powers-trigger,.pp-trigger-arrow{transition:none}}
+
+.servicios:has(.plus-powers-entry){padding-bottom:clamp(24px,3vw,40px)}

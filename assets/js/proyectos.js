@@ -41,7 +41,7 @@
   });
   wheel.classList.add('is-pinwheel');
   controls.hidden = false;
-  function delay(ms=4500) { idleUntil = performance.now() + ms; }
+  function delay(ms=2000) { idleUntil = performance.now() + ms; }
   function render() {
     wheel.style.setProperty('--wheel-angle', angle + 'deg');
     const next = modulo(Math.round((start-angle) / step),cards.length);
@@ -69,7 +69,7 @@
         if (Math.abs(delta)<.035) { angle=target;target=null; }
         else angle += delta * (1-Math.exp(-dt/155));
         render();
-      } else if (!reduced.matches && now >= idleUntil && !mouseInStage && !wheel.querySelector(':focus-visible')) {
+      } else if (!reduced.matches && now >= idleUntil && !wheel.querySelector(':focus-visible')) {
         angle -= dt * .0045;
         render();
       }
@@ -91,18 +91,20 @@
       event.preventDefault();choose(current+(event.key==='ArrowRight'?1:-1));
     }
   });
-  stage.addEventListener('pointerenter',e=>{if(hoverCapable.matches && e.pointerType==='mouse')mouseInStage=true;});
+  stage.addEventListener('pointerenter',e=>{if(hoverCapable.matches && e.pointerType==='mouse'){mouseInStage=true;delay();}});
   stage.addEventListener('pointerleave',e=>{
     if(e.pointerType==='mouse'){mouseInStage=false;delay();}
-    if(drag&&!drag.moved&&drag.id===e.pointerId)endDrag(e);
+    if(drag&&drag.kind!=='touch'&&!drag.moved&&drag.id===e.pointerId)endDrag(e);
   });
   stage.addEventListener('pointerdown',e=>{
-    if(e.button!==0||!e.isPrimary)return;
+    if(e.pointerType==='touch'||e.button!==0||!e.isPrimary)return;
     target=null;delay();
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:angle,moved:false};
   });
   stage.addEventListener('pointermove',e=>{
-    if(!drag||drag.id!==e.pointerId)return;
+    if(e.pointerType==='touch')return;
+    if(!drag){if(e.pointerType==='mouse')delay();return;}
+    if(drag.kind==='touch'||drag.id!==e.pointerId)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved){
       if(Math.abs(dx)<8)return;
@@ -114,7 +116,7 @@
     render();
   });
   function endDrag(e){
-    if(!drag||drag.id!==e.pointerId)return;
+    if(e.pointerType==='touch'||!drag||drag.kind==='touch'||drag.id!==e.pointerId)return;
     if(drag.moved)suppressUntil=performance.now()+350;
     drag=null;stage.classList.remove('is-dragging');delay();
     if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);
@@ -122,6 +124,37 @@
   stage.addEventListener('pointerup',endDrag);
   stage.addEventListener('pointercancel',endDrag);
   stage.addEventListener('lostpointercapture',endDrag);
+  // Touch gestures are handled independently from pointer capture. On some
+  // touchscreens, an implicit capture on a rotating 3D child can lock the gesture.
+  function touchById(list,id){return Array.from(list).find(t=>t.identifier===id);}
+  stage.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1){drag=null;stage.classList.remove('is-dragging');delay();return;}
+    const t=e.changedTouches[0];
+    target=null;delay();
+    drag={kind:'touch',id:t.identifier,x:t.clientX,y:t.clientY,start:angle,moved:false,axis:null};
+  },{passive:true});
+  stage.addEventListener('touchmove',e=>{
+    if(drag?.kind!=='touch')return;
+    if(e.touches.length!==1){drag=null;stage.classList.remove('is-dragging');delay();return;}
+    const t=touchById(e.touches,drag.id);if(!t)return;
+    const dx=t.clientX-drag.x,dy=t.clientY-drag.y;
+    if(!drag.axis){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
+      drag.axis=Math.abs(dx)>Math.abs(dy)*1.12?'x':'y';
+      if(drag.axis==='y'){drag=null;delay();return;}
+      drag.moved=true;stage.classList.add('is-dragging');
+    }
+    if(e.cancelable)e.preventDefault();
+    angle=drag.start+dx*(stage.clientWidth<600?.56:.36);
+    render();
+  },{passive:false});
+  function finishTouch(e){
+    if(drag?.kind!=='touch'||(!touchById(e.changedTouches,drag.id)&&e.type!=='touchcancel'))return;
+    if(drag.moved)suppressUntil=performance.now()+450;
+    drag=null;stage.classList.remove('is-dragging');delay();
+  }
+  document.addEventListener('touchend',finishTouch,{passive:true});
+  document.addEventListener('touchcancel',finishTouch,{passive:true});
   stage.addEventListener('dragstart',e=>e.preventDefault());
   function openProject(trigger,focusFrom=trigger){
     if(dialog.open)return;

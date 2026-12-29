@@ -21,7 +21,7 @@
 .wheel-face{display:block}
 .pinwheel-controls[hidden]{display:none}
 .pinwheel.is-pinwheel{--blade-width:clamp(220px,31vw,380px);--hub-gap:12px;--wheel-angle:-20deg}
-.is-pinwheel .pinwheel-stage{height:clamp(340px,41vw,475px);position:relative;perspective:1300px;perspective-origin:50% 48%;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab;isolation:isolate;border-radius:24px;background:radial-gradient(ellipse at 50% 58%,#eee4f9 0%,#f8f4fc 32%,#fff 72%)}
+.is-pinwheel .pinwheel-stage{height:clamp(340px,41vw,475px);position:relative;perspective:1300px;perspective-origin:50% 48%;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;isolation:isolate;border-radius:24px;background:radial-gradient(ellipse at 50% 58%,#eee4f9 0%,#f8f4fc 32%,#fff 72%)}
 .is-pinwheel .pinwheel-stage::before{content:"";position:absolute;left:15%;right:15%;bottom:10%;height:13%;border-radius:50%;background:#39215b12;filter:blur(18px);pointer-events:none}
 .is-pinwheel .pinwheel-stage.is-dragging,.is-pinwheel .pinwheel-stage.is-dragging .project-window{cursor:grabbing}
 .is-pinwheel .proyectos-grid{display:block;position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-5deg) rotateY(var(--wheel-angle));will-change:transform}

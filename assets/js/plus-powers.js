@@ -70,7 +70,7 @@
   .catalog-link svg{display:block;flex-shrink:0;width:30px;height:23px}
   @media(max-width:380px){.catalog-link{padding:8px 10px;font-size:13px;gap:5px}.catalog-link svg{width:27px}.detail-modal .price{font-size:30px}}
   .detail-modal .cta{width:100%;flex:auto}
-  .detail-modal .small{font-size:13px;color:#c1b1d2}
+  .detail-modal .small{font-size:13px;color:#c1b1d2}.detail-modal .condition{font-size:14px;line-height:1.45;color:#e3d6f4;border-left:3px solid #b580ee;background:#ffffff09;padding:10px 12px;border-radius:4px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   @media(max-width:900px){dialog{width:calc(100vw - 16px);max-height:96dvh;border-radius:22px}.shell{padding-top:20px;padding-bottom:15px}header{padding:0 17px}h2{font-size:37px}.close{width:42px;height:42px}.stage{height:min(568px,68dvh);min-height:385px;margin-top:5px}.slide{width:min(75vw,345px);aspect-ratio:.73;border-radius:18px}.photo{height:42%}.content{padding:10px 13px;gap:5px}.service{font-size:22px}.headline{font-size:25px}.sub{font-size:13px}.price{font-size:34px}.detail{padding:9px 10px}.cta{padding:12px 8px}.hint{font-size:12px}.nav{gap:5px}.dot{width:26px}.arrow{width:38px;height:38px}}
   @media(max-height:670px) and (max-width:900px){.stage{height:370px;min-height:370px}.slide{width:min(73vw,262px)}.photo{height:36%}.headline{font-size:20px}.price{font-size:29px}.content{gap:5px}.cta,.detail{min-height:40px}.hint{font-size:11px}}
@@ -130,28 +130,37 @@
   function go(i){target=pos+wrap(i-mod(pos));update();animate();}
   function next(n){target=Math.round(target)+n;update();animate();}
   function stop(){clearTimeout(timer);timer=0;}
-  function play(){
+  function play(wait=3000){
     stop();
     if(reduced.matches||!dialog.open||document.hidden||!panel.hidden||drag)return;
     timer=setTimeout(()=>{
       timer=0;
       if(!dialog.open||!panel.hidden||drag||document.hidden||reduced.matches)return;
       if(!shadow.activeElement?.closest('.slide'))next(1);
-      play();
-    },7200);
+      play(7200);
+    },wait);
   }
   function closePanel(){panel.hidden=true;panel.replaceChildren();const selected=dots.children[active];if(selected)selected.focus({preventScroll:true});else stage.focus();play();}
   function showPanel(html){stop();panelReturn=shadow.activeElement;panel.innerHTML='<div class="detail-modal" role="group">'+html+'</div>';panel.hidden=false;panel.querySelector('.pane-close').onclick=closePanel;panel.querySelector('.pane-close').focus();}
   const youtube='<svg viewBox="0 0 30 23" aria-hidden="true"><rect x="1" y="2" width="28" height="19" rx="5" fill="white"/><path d="M12 7.5v8l8-4z" fill="#ff0000"/></svg>';
   const catalog='<a class="catalog-link" href="https://youtube.com/playlist?list=PL00NvWyPMWngaSYr4Tgxj3DUn9sTcE00W&amp;si=IVwtCPxvPcfRiOTB" target="_blank" rel="noopener noreferrer" aria-label="Catálogo de música en YouTube">'+youtube+'Catálogo</a>';
-  function details(i){const a=items[i];showPanel('<div class="pane-top"><h3>'+esc(a.headline)+'</h3><button class="close pane-close" aria-label="Volver a la galería">×</button></div><p class="small">'+esc(a.name)+' · '+esc(a.sub)+'</p><p>'+esc(a.desc)+'</p><div class="price-row"><p class="price">'+money(a.price)+'</p>'+(a.name==='Música para negocio'?catalog:'')+'</div><button class="cta">'+icon+' Me interesa</button>');panel.querySelector('.cta').onclick=()=>contact(i);}
-  function contact(i){stop();const a=items[i], message='Hola Extra Power, me interesa '+a.name+' ('+a.sub+') por '+money(a.price)+'. ¿Me podrían brindar más información?';
+  const remoteCondition='La producción se realiza de forma remota. No incluye sesiones fotográficas ni grabaciones presenciales en tu establecimiento.';
+  const conditions=['Delivery está incluido para todo el Perú.',remoteCondition,remoteCondition,remoteCondition,''];
+  const messages=[
+    'Hola Efra Extra Power, me interesa el libro 100pre Vendo por S/ 50 con delivery incluido para todo el Perú. Quisiera coordinar mi pedido.',
+    'Hola Efra Extra Power, me interesa el servicio de 7 fotos por S/ 99 bajo la modalidad de producción digital. Quisiera conocer cómo enviarte las imágenes de mis productos.',
+    'Hola Efra Extra Power, me interesa la promo de 9 fotos + 4 videos por S/ 200 bajo la modalidad de producción digital. Quisiera conocer cómo enviarte las imágenes de mis productos.',
+    'Hola Efra Extra Power, me interesa el servicio de 3 videos por S/ 99 bajo la modalidad de producción digital. Quisiera conocer cómo enviarte las imágenes de mis productos.',
+    'Hola Efra Extra Power, me interesa el servicio de música para negocio por S/ 199. Quisiera conocer cómo crear una canción personalizada para mi marca.'
+  ];
+  function details(i){const a=items[i];showPanel('<div class="pane-top"><h3>'+esc(a.headline)+'</h3><button class="close pane-close" aria-label="Volver a la galería">×</button></div><p class="small">'+esc(a.name)+' · '+esc(a.sub)+'</p><p>'+esc(a.desc)+'</p>'+(conditions[i]?'<p class="condition">'+esc(conditions[i])+'</p>':'')+'<div class="price-row"><p class="price">'+money(a.price)+'</p>'+(a.name==='Música para negocio'?catalog:'')+'</div><button class="cta">'+icon+' Me interesa</button>');panel.querySelector('.cta').onclick=()=>contact(i);}
+  function contact(i){stop();const message=messages[i];
     if(/^\d{8,15}$/.test(phone)){window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');play();return;}
     showPanel('<div class="pane-top"><h3>Tu consulta</h3><button class="close pane-close" aria-label="Volver a la galería">×</button></div><p>'+esc(message)+'</p><p class="small">Modo de prueba. Configura tu número de WhatsApp al integrar Plus Powers a tu web.</p><button class="cta copy">Copiar mensaje</button>');
     panel.querySelector('.copy').onclick=async()=>{try{await navigator.clipboard.writeText(message);panel.querySelector('.copy').textContent='Mensaje copiado';}catch{panel.querySelector('.copy').textContent='Selecciona el texto para copiarlo';}};
   }
   function detectPhone(){for(const a of document.querySelectorAll('a[href]')){try{const u=new URL(a.href);if(u.hostname==='wa.me'){const n=u.pathname.replace(/\D/g,'');if(/^\d{8,15}$/.test(n))return n;}if(u.hostname==='api.whatsapp.com'){const n=(u.searchParams.get('phone')||'').replace(/\D/g,'');if(/^\d{8,15}$/.test(n))return n;}}catch{}}return '';}
-  function open(opts={}){if(dialog.open)return;lastTrigger=document.activeElement;phone=String(opts.whatsapp||window.PlusPowersConfig?.whatsapp||detectPhone()).replace(/\D/g,'');active=2;pos=target=2;panel.hidden=true;priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();update();render();if(reduced.matches)stop();else play();q('.close').focus({preventScroll:true});}
+  function open(opts={}){if(dialog.open)return;lastTrigger=document.activeElement;phone=String(opts.whatsapp||window.PlusPowersConfig?.whatsapp||detectPhone()).replace(/\D/g,'');active=2;pos=target=2;panel.hidden=true;priorOverflow=document.body.style.overflow;document.body.style.overflow='hidden';dialog.showModal();update();render();q('.close').focus({preventScroll:true});if(reduced.matches)stop();else play(7200);}
   function close(){if(dialog.open)dialog.close();}
   dialog.addEventListener('close',()=>{stop();cancelAnimationFrame(frame);drag=null;stage.classList.remove('dragging');panel.hidden=true;document.body.style.overflow=priorOverflow;lastTrigger?.focus?.({preventScroll:true});});
   dialog.addEventListener('cancel',e=>{if(!panel.hidden){e.preventDefault();closePanel();}});
